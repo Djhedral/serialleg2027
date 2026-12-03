@@ -1,0 +1,51 @@
+Cache
+	(tinytype)0.1000000000000000,	// rho (step size/penalty)
+	(tinyMatrix(1, 1) << (tinytype)0.7807764064044070).finished(),	// Kinf
+	(tinyMatrix(1, 1) << (tinytype)2.5615528128087863).finished(),	// Pinf
+	(tinyMatrix(1, 1) << (tinytype)0.6096117967977965).finished(),	// Quu_inv
+	(tinyMatrix(1, 1) << (tinytype)0.6096117967977965).finished(),	// AmBKt
+Work
+	1,	// Number of states
+	1,	// Number of control inputs
+	9,	// Number of knotpoints in the horizon
+	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// x
+	(tinyMatrix(1, 8) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// u
+	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// q
+	(tinyMatrix(1, 8) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// r
+	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// p
+	(tinyMatrix(1, 8) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// d
+	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// v
+	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// vnew
+	(tinyMatrix(1, 8) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// z
+	(tinyMatrix(1, 8) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// znew
+	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// g
+	(tinyMatrix(1, 8) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// y
+	//以上为空工作区保留  运行时不用改
+
+	(tinyVector(1) << (tinytype)1.0000000000000000).finished(),	// Q
+	(tinyVector(1) << (tinytype)1.0000000000000000).finished(),	// R
+	//Q R参数矩阵 （这里是调参的地方）
+
+	(tinyMatrix(1, 1) << (tinytype)1.0000000000000000).finished(),	// Adyn
+	(tinyMatrix(1, 1) << (tinytype)0.5000000000000000).finished(),	// Bdyn
+	//Adyn Bdyn 非线性系统线性化后的A B矩阵  （由物理模型推算））
+
+	(tinyMatrix(1, 1) << (tinytype)-inf).finished(),	// x_min
+	(tinyMatrix(1, 1) << (tinytype)inf).finished(),	// x_max
+	// 输入量上下界， 这里取无穷
+
+	(tinyMatrix(1, 1) << (tinytype)-2.0000000000000000).finished(),	// u_min
+	(tinyMatrix(1, 1) << (tinytype)2.0000000000000000).finished(),	// u_max
+	// 控制量上下界， 对第一列进行了限制）
+
+	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// Xref
+	(tinyMatrix(1, 8) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// Uref
+	(tinyVector(1) << (tinytype)0.0000000000000000).finished(),	// Qu
+	// Xref Uref 在数据更新时才写
+
+	(tinytype)0.0000000000000000,	// state primal residual
+	(tinytype)0.0000000000000000,	// input primal residual
+	(tinytype)0.0000000000000000,	// state dual residual
+	(tinytype)0.0000000000000000,	// nput dual residual
+	// 其他初始化数据
+

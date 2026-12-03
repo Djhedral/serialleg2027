@@ -68,9 +68,10 @@ int Tinymain(float x[], float u[])
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
-/*
-int main()
-{
+
+
+
+int main(){
     int exitflag = 1;
     TinyWorkspace* work = tiny_data_solver.work;
     tiny_data_solver.work->Xref = tiny_MatrixNxNh::Zero();
@@ -117,5 +118,3 @@ int main()
          std::cout << x0.transpose().format(CleanFmt) << std::endl;
     }
 }
-
-*/

@@ -1,0 +1,9 @@
+# mpc_test 构建/运行产物（不纳入版本管理）
+build/
+output/*.log
+output/*.csv
+output/*.svg
+output/*.png
+__pycache__/
+*.pyc
+.vs/

@@ -1,11 +1,12 @@
 import numpy as np
 from datetime import datetime
 
-nx, nu, N = 1, 1, 9   # 输入量规模  控制量规模  时域 该这里
-rho = 0.1   # 罚因子
-Qd = np.array([1])                                             # Q的对角线（X*X）
-Rd = np.array([1])                                             # R的对角线（U*U）
+nx, nu, N = 1, 1, 10   # 输入量规模  控制量规模  时域 该这里
+rho = 0   # 罚因子
+Qd = np.array([5])                                             # Q的对角线（X*X）
+Rd = np.array([0.5])                                             # R的对角线（U*U）
 Q, R = np.diag(Qd), np.diag(Rd)   
+Q1, R1 = np.diag(Qd) + rho * np.eye(nx), np.diag(Rd) + rho * np.eye(nu)
 # 以上部分是自己设定的参数
 
 A = np.array([[1]])    # A矩阵，由物理模型推导 (X*X)
@@ -24,8 +25,8 @@ def solve_dare(A, B, Q, R, tol=1e-13, max_iter=200000):
         P = Pn
     return P, it
 
-Pinf, it = solve_dare(A, B, Q, R)
-Quu_inv = np.linalg.inv(R + B.T @ Pinf @ B)
+Pinf, it = solve_dare(A, B, Q1, R1)
+Quu_inv = np.linalg.inv(R1 + B.T @ Pinf @ B)
 Kinf    = Quu_inv @ B.T @ Pinf @ A
 AmBKt   = (A - B @ Kinf).T
 
@@ -58,10 +59,10 @@ lines.append(fmt_matrix(Quu_inv, "Quu_inv"))
 lines.append(fmt_matrix(AmBKt,   "AmBKt"))
 
 
-x_min = np.array([[float('-inf')]])
-x_max = np.array([[float('inf')]])
-u_min = np.array([[-2]])
-u_max = np.array([[2]])
+x_min = np.array([[float('-inf'),float('-inf'),float('-inf'),float('-inf'),float('-inf'),float('-inf'),float('-inf'),float('-inf'),float('-inf'),float('-inf')]])
+x_max = np.array([[float('inf'),float('inf'),float('inf'),float('inf'),float('inf'),float('inf'),float('inf'),float('inf'),float('inf'),float('inf')]])
+u_min = np.array([[-2,-2,-2,-2,-2,-2,-2,-2,-2]])
+u_max = np.array([[2,2,2,2,2,2,2,2,2,]])
 
 
 lines.append("Work\n")
@@ -107,7 +108,7 @@ lines.append("\t// 其他初始化数据\n\n")
 
 body = "".join(lines)
 
-open("cache_block.txt", "w", newline="", encoding="GB2312").write(body)
+open(r"Custom\tinympc\mpc_test\output\cache_block.txt", "w", newline="", encoding="GB2312").write(body)
 # 打印workspace算法用的cache矩阵
 
 now = datetime.now()

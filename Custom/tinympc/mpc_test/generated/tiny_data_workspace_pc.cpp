@@ -11,11 +11,11 @@ extern "C" {
 /* Matrices that must be recomputed with changes in time step, rho */
 
 TinyCache cache = {
-	(tinytype)0.1000000000000000,	// rho (step size/penalty)
-	(tinyMatrix(1, 1) << (tinytype)0.7807764064044070).finished(),	// Kinf
-	(tinyMatrix(1, 1) << (tinytype)2.5615528128087863).finished(),	// Pinf
-	(tinyMatrix(1, 1) << (tinytype)0.6096117967977965).finished(),	// Quu_inv
-	(tinyMatrix(1, 1) << (tinytype)0.6096117967977965).finished(),	// AmBKt
+	(tinytype)0.0000000000000000,	// rho (step size/penalty)
+	(tinyMatrix(1, 1) << (tinytype)1.5311288741492748).finished(),	// Kinf
+	(tinyMatrix(1, 1) << (tinytype)6.5311288741492719).finished(),	// Pinf
+	(tinyMatrix(1, 1) << (tinytype)0.4688711258507254).finished(),	// Quu_inv
+	(tinyMatrix(1, 1) << (tinytype)0.2344355629253626).finished(),	// AmBKt
 };
 
 /* User settings */
@@ -31,7 +31,7 @@ TinySettings settings = {
 
 /* Problem variables */
 TinyWorkspace work = {
-	1,	// Number of states
+		1,	// Number of states
 	1,	// Number of control inputs
 	10,	// Number of knotpoints in the horizon
 	(tinyMatrix(1, 10) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// x
@@ -46,37 +46,35 @@ TinyWorkspace work = {
 	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// znew
 	(tinyMatrix(1, 10) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// g
 	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// y
-//以上为空工作区保留  运行时不用改
+	//����Ϊ�չ���������  ����ʱ���ø�
 
-	(tinyVector(1) << (tinytype)1.0000000000000000).finished(),	// Q
-	(tinyVector(1) << (tinytype)1.0000000000000000).finished(),	// R
-//Q R参数矩阵 （这里是调参的地方）
+	(tinyVector(1) << (tinytype)5.0000000000000000).finished(),	// Q
+	(tinyVector(1) << (tinytype)0.5000000000000000).finished(),	// R
+	//Q R�������� �������ǵ��εĵط���
 
 	(tinyMatrix(1, 1) << (tinytype)1.0000000000000000).finished(),	// Adyn
 	(tinyMatrix(1, 1) << (tinytype)0.5000000000000000).finished(),	// Bdyn
-//Adyn Bdyn 非线性系统线性化后的A B矩阵  （由物理模型推算））
+	//Adyn Bdyn ������ϵͳ���Ի����A B����  ��������ģ�����㣩��
 
-	(tinyMatrix(1, 1) << (tinytype)-inf).finished(),	// x_min
-	(tinyMatrix(1, 1) << (tinytype)inf).finished(),	// x_max
-// 输入量上下界， 这里取无穷
+	(tinyMatrix(1, 10) << (tinytype)-inf,(tinytype)-inf,(tinytype)-inf,(tinytype)-inf,(tinytype)-inf,(tinytype)-inf,(tinytype)-inf,(tinytype)-inf,(tinytype)-inf,(tinytype)-inf).finished(),	// x_min
+	(tinyMatrix(1, 10) << (tinytype)inf,(tinytype)inf,(tinytype)inf,(tinytype)inf,(tinytype)inf,(tinytype)inf,(tinytype)inf,(tinytype)inf,(tinytype)inf,(tinytype)inf).finished(),	// x_max
+	// ���������½磬 ����ȡ����
 
-	(tinyMatrix(1, 1) << (tinytype)-2.0000000000000000).finished(),	// u_min
-	(tinyMatrix(1, 1) << (tinytype)2.0000000000000000).finished(),	// u_max
-// 控制量上下界， 对第一列进行了限制）
+	(tinyMatrix(1, 9) << (tinytype)-2.0000000000000000,(tinytype)-2.0000000000000000,(tinytype)-2.0000000000000000,(tinytype)-2.0000000000000000,(tinytype)-2.0000000000000000,(tinytype)-2.0000000000000000,(tinytype)-2.0000000000000000,(tinytype)-2.0000000000000000,(tinytype)-2.0000000000000000).finished(),	// u_min
+	(tinyMatrix(1, 9) << (tinytype)2.0000000000000000,(tinytype)2.0000000000000000,(tinytype)2.0000000000000000,(tinytype)2.0000000000000000,(tinytype)2.0000000000000000,(tinytype)2.0000000000000000,(tinytype)2.0000000000000000,(tinytype)2.0000000000000000,(tinytype)2.0000000000000000).finished(),	// u_max
+	// ���������½磬 �Ե�һ�н��������ƣ�
 
 	(tinyMatrix(1, 10) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// Xref
 	(tinyMatrix(1, 9) << (tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000,(tinytype)0.0000000000000000).finished(),	// Uref
 	(tinyVector(1) << (tinytype)0.0000000000000000).finished(),	// Qu
-// Xref Uref 在数据更新时才写
+	// Xref Uref �����ݸ���ʱ��д
 
 	(tinytype)0.0000000000000000,	// state primal residual
 	(tinytype)0.0000000000000000,	// input primal residual
 	(tinytype)0.0000000000000000,	// state dual residual
 	(tinytype)0.0000000000000000,	// nput dual residual
-// 其他初始化数据
+	// ������ʼ������
 
-
-	// 注意这里的各矩阵顺序不要改变（type.hpp）定义时依赖顺序定义
 };
 
 TinySolver tiny_data_solver = {&settings, &cache, &work};

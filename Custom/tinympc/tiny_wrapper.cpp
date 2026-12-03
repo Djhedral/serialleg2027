@@ -241,7 +241,7 @@ extern "C"
        另外它只取第 0 步——这是 MPC 的关键习惯：只执行第一步，剩下的丢掉并下一拍重算。 */
     void get_u(float *u_soln, int verbose)
     {
-        Eigen::Map<Eigen::Vector4f>(u_soln, tiny_data_solver.work->u.rows(), 1) = tiny_data_solver.work->u.col(0);
+        Eigen::Map<Eigen::VectorXf>(u_soln, tiny_data_solver.work->u.rows()) = tiny_data_solver.work->u.col(0);
 
         if (verbose != 0)
         {

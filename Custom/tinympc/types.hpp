@@ -34,8 +34,8 @@ extern "C"
      NINPUTS   4   输入个数（左/右轮力矩 + 左/右髋前馈力矩）
      NHORIZON  10  预测步数 N，即"往后看 10 步"；配合 1 ms 周期 = 看未来 10 ms
    时域 N 越大看得越远、越稳，但每拍的计算量线性增长。 */
-#define NSTATES 9
-#define NINPUTS 4
+#define NSTATES 1
+#define NINPUTS 1
 #define NHORIZON 10      
     /* 用单精度跑：M7 有 FPU，float 比 double 快一倍以上，而控制精度足够。
        若要在 PC 上做对照验证，可临时改成 double（注释里也提示了这一点）。 */
